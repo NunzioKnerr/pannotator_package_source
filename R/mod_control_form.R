@@ -21,11 +21,17 @@ lookup_help_button_specs <- function(config = myEnv$config) {
 }
 
 
-build_lookup_help_buttons_ui <- function(ns, config = myEnv$config) {
+build_lookup_help_buttons_ui <- function(ns, config = myEnv$config, runtime = NULL) {
   specs <- lookup_help_button_specs(config = config)
 
   if (length(specs) == 0) {
     return(NULL)
+  }
+
+  if (!is.null(runtime)) {
+    context <- runtime_context_value(runtime)
+    context$config <- config
+    prepare_runtime_help_files(context)
   }
 
   tagList(
@@ -36,14 +42,26 @@ build_lookup_help_buttons_ui <- function(ns, config = myEnv$config) {
         help_file_name <- paste0("help", spec$index, ".pdf")
       }
 
+      help_url <- if (is.null(runtime)) {
+        paste0("./app_data/", utils::URLencode(help_file_name, reserved = TRUE))
+      } else {
+        runtime_resource_url(
+          resolve_project_path(
+            paste0("help", spec$index, ".pdf"),
+            base_dir = runtime_temp_dir(runtime)
+          ),
+          runtime = runtime
+        )
+      }
+
       actionButton(
         inputId = ns(spec$input_id),
         label = paste0(spec$label, " Help"),
         icon = icon("question-circle"),
         onclick = paste0(
-          "window.open('./app_data/",
-          utils::URLencode(help_file_name, reserved = TRUE),
-          "', '_blank')"
+          "window.open(",
+          jsonlite::toJSON(help_url, auto_unbox = TRUE),
+          ", '_blank')"
         )
       )
     })
@@ -140,7 +158,7 @@ mod_control_form_server <- function(id, r){
         config <- myEnv$config
       }
 
-      build_lookup_help_buttons_ui(ns = session$ns, config = config)
+      build_lookup_help_buttons_ui(ns = session$ns, config = config, runtime = r)
     })
 
     output$annotation_notice <- renderUI({
@@ -199,7 +217,10 @@ mod_control_form_server <- function(id, r){
     observe({
       r$user_name <- squish_whitespace(input$user_name)
       req(r$user_name, r$config$annotationsFile)
-      r$user_annotations_file_name <- normalizePath(file.path(runtime_data_dir(r), r$config$annotationsFile), mustWork = FALSE)
+      r$user_annotations_file_name <- resolve_project_path(
+        r$config$annotationsFile,
+        base_dir = runtime_data_dir(r)
+      )
       #print(r$user_annotations_file_name)
       r$user_annotations_data <- check_for_saved_data(r$user_annotations_file_name)
       if(isTRUE(r$config$showWorkflowGuidanceNotices)){

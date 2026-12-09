@@ -48,14 +48,21 @@ No return value, called for side effects. Launches the Shiny app.
 This function initializes and runs the Shiny app developed with the golem framework.
 It optionally loads application-specific settings from a YAML file, which can be useful for project-specific configurations.
 Project YAML files can be exported from the Settings panel inside the app.
+To load a project after launch, choose Settings > Project Settings > Load Project YAML
+and select a .yaml or .yml file. The app reloads with that project's settings and
+supporting files. Reopen your KMZ to continue annotating.
+A relative projectFolder is resolved from the YAML file's directory; use "."
+for files beside the YAML. Lookup CSV, help PDF, and annotation paths are
+resolved from projectFolder. Absolute paths are also supported. Saving Settings
+preserves a relative projectFolder.
+The project file dialogs offer Home and detected drive locations. On Windows,
+local and mapped drive letters are available to the R session.
 }
 \examples{
 if (interactive()) {
   # Example: Run the application with default settings
 
-  options(shiny.port=httpuv::randomPort(),
-          shiny.launch.browser = .rs.invokeShinyWindowExternal,
-          shiny.maxRequestSize=9000*1024^2)
+  options(shiny.maxRequestSize = 9000 * 1024^2)
 
   run_app()
 

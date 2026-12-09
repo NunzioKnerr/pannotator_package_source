@@ -366,7 +366,7 @@ merge_panel_config <- function(config = list(), data_path = NULL) {
 #' @noRd
 initialize_config <- function() {
   #config_path <- get_config_path()
-  config_path <- normalizePath(file.path(tools::R_user_dir("pannotator", which = "config"), "default-project-config.yml"), , mustWork = FALSE)
+  config_path <- normalizePath(file.path(tools::R_user_dir("pannotator", which = "config"), "default-project-config.yml"), mustWork = FALSE)
   #print(config_path)
   data_path <- normalizePath(file.path(tools::R_user_dir("pannotator", which = "data")), mustWork = FALSE)
 

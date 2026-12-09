@@ -2,15 +2,50 @@
 #'
 #' @noRd
 
-safe_shiny_roots <- function(volume_getter = shinyFiles::getVolumes()) {
+windows_drive_roots <- function(command_runner = system2) {
+  # Enumerate drive letters without querying volume labels or network shares.
+  # PowerShell profiles and unavailable WMIC commands can break getVolumes().
+  drive_paths <- suppressWarnings(command_runner(
+    "powershell.exe",
+    args = c(
+      "-NoProfile", "-NonInteractive", "-Command",
+      shQuote("[System.IO.Directory]::GetLogicalDrives()")
+    ),
+    stdout = TRUE,
+    stderr = FALSE,
+    timeout = 10
+  ))
+  drive_paths <- trimws(drive_paths)
+  drive_paths <- unique(gsub("\\\\", "/", drive_paths))
+  drive_paths <- drive_paths[grepl("^[A-Za-z]:/$", drive_paths)]
+
+  stats::setNames(drive_paths, sub("/$", "", drive_paths))
+}
+
+
+#' @noRd
+safe_shiny_roots <- function(volume_getter = NULL) {
+  if (is.null(volume_getter)) {
+    volume_getter <- if (.Platform$OS.type == "windows") {
+      windows_drive_roots
+    } else {
+      shinyFiles::getVolumes()
+    }
+  }
+
   roots <- tryCatch(
     volume_getter(),
     warning = function(w) NULL,
     error = function(e) NULL
   )
 
-  if (!is.null(roots) && length(roots) > 0 && !is.null(names(roots)) && all(nzchar(names(roots)))) {
-    return(roots)
+  if (is.null(roots) || is.null(names(roots))) {
+    roots <- character()
+  } else {
+    roots <- roots[
+      !is.na(roots) & nzchar(roots) & !is.na(names(roots)) &
+        nzchar(names(roots)) & names(roots) != "Home"
+    ]
   }
 
   home_path <- normalizePath(path.expand("~"), winslash = "/", mustWork = FALSE)
@@ -18,7 +53,7 @@ safe_shiny_roots <- function(volume_getter = shinyFiles::getVolumes()) {
     home_path <- normalizePath(tempdir(), winslash = "/", mustWork = FALSE)
   }
 
-  c(Home = home_path)
+  c(Home = home_path, roots)
 }
 
 
@@ -134,11 +169,7 @@ project_settings_bundle_source_path <- function(file_name, data_dir) {
     return("")
   }
 
-  if (is_absolute_file_path(file_name)) {
-    return(normalizePath(file_name, winslash = "/", mustWork = FALSE))
-  }
-
-  normalizePath(file.path(data_dir, file_name), winslash = "/", mustWork = FALSE)
+  normalizePath(resolve_project_path(file_name, data_dir), winslash = "/", mustWork = FALSE)
 }
 
 
