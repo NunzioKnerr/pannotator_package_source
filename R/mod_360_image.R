@@ -171,13 +171,11 @@ mod_360_image_server <- function(id, r){
       #   #image_to_use <- file.path(temp_dir, r$current_image)
       # }
 
-      image_to_use <- runtime_image_url(r$current_image, runtime = r)
       #print(r$current_image)
       #temp_dir <- tools::R_user_dir("pannotator")
 
       # Construct the URL using the determined image file
-      src_url <- paste0("www/pannellum.htm#panorama=", image_to_use,
-                        "&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true")
+      src_url <- runtime_panorama_iframe_url(r$current_image, runtime = r)
 
       #print(utils::URLencode(src_url))
       ###############################################
@@ -188,7 +186,7 @@ mod_360_image_server <- function(id, r){
       #                   "&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true")
 
       tags$iframe(
-        src = utils::URLencode(src_url),
+        src = src_url,
         width = "100%",
         height = main_workspace_viewer_height()
       )

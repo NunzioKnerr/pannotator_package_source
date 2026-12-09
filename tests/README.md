@@ -1,81 +1,52 @@
-Tests and Coverage
-================
-21 October, 2024 12:26:00
+# Running the Tests
 
-- [Coverage](#coverage)
-- [Unit Tests](#unit-tests)
+Run the local test suite from the package source directory:
 
-This output is created by
-[covrpage](https://github.com/yonicd/covrpage).
+```r
+testthat::test_local(".")
+```
 
-## Coverage
+Install the package dependencies and the packages listed under `Suggests` in `DESCRIPTION` before running the suite. A focused run can select related test files:
 
-Coverage summary is created using the
-[covr](https://github.com/r-lib/covr) package.
+```r
+testthat::test_local(".", filter = "project-settings|project-relative-paths|file-picker-roots|panorama-loading")
+```
 
-| Object                                          | Coverage (%) |
-|:------------------------------------------------|:------------:|
-| pannotator                                      |    45.32     |
-| [R/run_app.R](../R/run_app.R)                   |     0.00     |
-| [R/fct_helpers.R](../R/fct_helpers.R)           |     5.43     |
-| [R/app_config.R](../R/app_config.R)             |     7.00     |
-| [R/app_ui.R](../R/app_ui.R)                     |    50.94     |
-| [R/mod_leaflet_map.R](../R/mod_leaflet_map.R)   |    51.85     |
-| [R/mod_360_image.R](../R/mod_360_image.R)       |    60.38     |
-| [R/mod_control_form.R](../R/mod_control_form.R) |    67.01     |
-| [R/app_server.R](../R/app_server.R)             |    100.00    |
+The tests cover the workspace panels, settings and lookup editors, annotation data, ExifTool checks, project YAML loading and export, relative and absolute project paths, and file-picker roots. Project-path tests use temporary fixtures rather than user projects.
 
-<br>
+The interactive app-launch check is expected to skip in a non-interactive R session. A passing unit test run does not replace a live browser check of app startup, project loading, and file selection.
 
-## Unit Tests
+The panorama tests check temporary-image response headers and binary bytes over
+localhost HTTP, app callbacks and options, project reloads, and legacy resource
+mapping cleanup. Public resources retain their normal caching behavior.
 
-Unit Test summary is created using the
-[testthat](https://github.com/r-lib/testthat) package.
+On the Windows development machine, `node dev/check-panorama-loading.cjs`
+installs this source into a temporary R library and uploads the Black Mountain
+KMZ in an isolated Chromium window with disk caching enabled. It checks all
+five panoramas and their response headers, and writes the results under `dev/`.
+The script documents environment overrides for the local R, library, runtime,
+and KMZ paths. It does not replace the installed package in your normal library.
 
-| file | n | time | error | failed | skipped | warning | icon |
-|:---|---:|---:|---:|---:|---:|---:|:---|
-| [test-app.R](testthat/test-app.R) | 1 | 0.169999999984 | 0 | 0 | 0 | 0 |  |
-| [test-fct_helpers.R](testthat/test-fct_helpers.R) | 1 | 0.009999999980 | 0 | 0 | 0 | 0 |  |
-| [test-golem-recommended.R](testthat/test-golem-recommended.R) | 10 | 0.769999999960 | 0 | 0 | 1 | 0 | \+ |
+To keep default configuration and data writes separate from normal user files, start a fresh R session and set temporary roots before loading or testing the package:
 
-<details open>
-<summary>
-Show Detailed Test Results
-</summary>
+```r
+test_root <- tempfile("pannotator-tests-")
+dir.create(test_root)
+Sys.setenv(
+  R_USER_CONFIG_DIR = file.path(test_root, "config"),
+  R_USER_DATA_DIR = file.path(test_root, "data")
+)
+testthat::test_local(".")
+```
 
-| file | context | test | status | n | time | icon |
-|:---|:---|:---|:---|---:|---:|:---|
-| [test-app.R](testthat/test-app.R#L2) | app | multiplication works | PASS | 1 | 0.169999999984 |  |
-| [test-fct_helpers.R](testthat/test-fct_helpers.R#L2) | fct_helpers | multiplication works | PASS | 1 | 0.009999999980 |  |
-| [test-golem-recommended.R](testthat/test-golem-recommended.R#L3) | golem-recommended | app ui | PASS | 2 | 0.579999999987 |  |
-| [test-golem-recommended.R](testthat/test-golem-recommended.R#L13) | golem-recommended | app server | PASS | 4 | 0.069999999978 |  |
-| [test-golem-recommended.R](testthat/test-golem-recommended.R#L24_L26) | golem-recommended | app_sys works | PASS | 1 | 0.029999999999 |  |
-| [test-golem-recommended.R](testthat/test-golem-recommended.R#L36_L42) | golem-recommended | golem-config works | PASS | 2 | 0.059999999998 |  |
-| [test-golem-recommended.R](testthat/test-golem-recommended.R#L72) | golem-recommended | app launches | SKIPPED | 1 | 0.029999999999 | \+ |
+This guide replaces the generated coverage report from October 2024. No new coverage percentages have been calculated for this release. With the optional `covr` package installed, generate a fresh report before making coverage claims:
 
-| Failed | Warning | Skipped |
-|:-------|:--------|:--------|
-| !      | \-      | \+      |
+```r
+covr::package_coverage()
+```
 
-</details>
-<details>
-<summary>
-Session Info
-</summary>
+With `devtools` installed, run the package checks separately before preparing a release:
 
-| Field    | Value                             |
-|:---------|:----------------------------------|
-| Version  | R version 4.4.0 (2024-04-24 ucrt) |
-| Platform | x86_64-w64-mingw32/x64            |
-| Running  | Windows 10 x64 (build 19045)      |
-| Language | English_Australia                 |
-| Timezone | Australia/Sydney                  |
-
-| Package  | Version |
-|:---------|:--------|
-| testthat | 3.2.1.1 |
-| covr     | 3.6.4   |
-| covrpage | 0.2     |
-
-</details>
-<!--- Final Status : skipped/warning --->
+```r
+devtools::check()
+```

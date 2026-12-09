@@ -15,8 +15,17 @@ save_user_config <- function(config_var, runtime = r){
   req(config)
   runtime$config <- merge_panel_config(config, data_path = runtime_data_dir(runtime))
   update_runtime_context_config(runtime)
+  saved_config <- runtime$config
+  context <- runtime_context_value(runtime)
+  if (!is.null(context$project_folder_setting) &&
+      identical(
+        resolve_project_path(context$project_folder_setting, context$config_dir),
+        runtime_data_dir(runtime)
+      )) {
+    saved_config$projectFolder <- context$project_folder_setting
+  }
   configr::write.config(
-    config.dat = runtime$config,
+    config.dat = saved_config,
     file.path = runtime_config_path(runtime),
     write.type = "yaml",
     indent = 4
@@ -138,7 +147,7 @@ write_image_gps_metadata <- function(image_file, latitude, latitude_ref, longitu
 load_lookup <- function(fileToLoad, display_column, value_column, data_dir = myEnv$data_dir){
   #print("load lookup called")
   #print(paste0("fileToLoad: ", fileToLoad))
-  full_file_path <- normalizePath(file.path(data_dir, fileToLoad), mustWork = FALSE)
+  full_file_path <- resolve_project_path(fileToLoad, data_dir)
   if (!file.exists(full_file_path)) {
     return(list())
   }

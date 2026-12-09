@@ -378,9 +378,9 @@ settings_csv_editor_file_name <- function(spec, config = myEnv$config) {
 
 
 settings_csv_editor_path <- function(spec, config = myEnv$config, data_dir = myEnv$data_dir) {
-  normalizePath(
-    file.path(data_dir, settings_csv_editor_file_name(spec, config = config)),
-    mustWork = FALSE
+  resolve_project_path(
+    settings_csv_editor_file_name(spec, config = config),
+    base_dir = data_dir
   )
 }
 
@@ -659,6 +659,27 @@ settings_system_dependencies_section_ui <- function(ns) {
 settings_project_settings_section_ui <- function(ns) {
   div(
     id = ns("settings_project_settings_section"),
+    fluidRow(
+      column(
+        8,
+        tags$p(
+          "Open an existing project .yaml or .yml file from Home or an available drive. The app will reload with its settings and supporting files. Reopen your KMZ after switching projects.",
+          style = "margin-bottom: 12px;"
+        )
+      ),
+      column(
+        4,
+        shinyFiles::shinyFilesButton(
+          id = ns("load_project_settings"),
+          label = "Load Project YAML",
+          title = "Select Project YAML",
+          multiple = FALSE,
+          class = "btn btn-outline-primary",
+          icon = icon("folder-open"),
+          style = "float: right; margin-bottom: 12px;"
+        )
+      )
+    ),
     fluidRow(
       column(
         8,
@@ -1314,6 +1335,16 @@ mod_settings_server <- function(id, r) {
 
     r$exiftool_status <- get_exiftool_status()
 
+    shinyFiles::shinyFileChoose(
+      input,
+      "load_project_settings",
+      roots = export_project_settings_roots,
+      session = session,
+      filetypes = c("yaml", "yml"),
+      defaultPath = "",
+      defaultRoot = NULL
+    )
+
     shinyFiles::shinyFileSave(
       input,
       "export_project_settings",
@@ -1372,6 +1403,36 @@ mod_settings_server <- function(id, r) {
         },
         type = if (isTRUE(status$installed)) "success" else "warning"
       )
+    })
+
+    observeEvent(input$load_project_settings, ignoreInit = TRUE, {
+      load_result <- tryCatch({
+        selection <- shinyFiles::parseFilePaths(
+          export_project_settings_roots,
+          input$load_project_settings
+        )
+        if (nrow(selection) == 0L) {
+          return(invisible(NULL))
+        }
+        project_settings_load_query(
+          as.character(selection$datapath),
+          query_string = isolate(session$clientData$url_search)
+        )
+      }, error = function(e) e)
+
+      if (inherits(load_result, "error")) {
+        close_shinyfiles_dialog()
+        r$settings_panel_notice <- list(
+          title = "Project Load Failed",
+          message = paste0("pannotator could not load the project: ", conditionMessage(load_result)),
+          type = "danger"
+        )
+        return(invisible(NULL))
+      }
+
+      close_shinyfiles_dialog()
+      shiny::updateQueryString(load_result, mode = "replace", session = session)
+      session$reload()
     })
 
     observeEvent(input$export_project_settings, ignoreInit = TRUE, {

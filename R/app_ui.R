@@ -5,7 +5,8 @@
 #' @import shiny
 #' @noRd
 app_ui <- function(request) {
-  runtime_context <- current_runtime_context(initialize = FALSE)
+  query_string <- if (!missing(request) && !is.null(request)) request$QUERY_STRING else NULL
+  runtime_context <- current_runtime_context(initialize = FALSE, query_string = query_string)
   config <- runtime_context$config
 
   tagList(
@@ -590,11 +591,6 @@ golem_add_external_resources <- function(runtime_context = current_runtime_conte
   add_resource_path(
     "www",
     app_sys("app/www")
-  )
-
-  add_resource_path(
-    "temp_dir",
-    tempdir() #tools::R_user_dir("pannotator")
   )
 
   add_resource_path(

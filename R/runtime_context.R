@@ -51,6 +51,17 @@ resolve_project_settings_file <- function(
 
 
 #' @noRd
+resolve_project_path <- function(file_path, base_dir) {
+  file_path <- path.expand(file_path)
+  if (!is_absolute_file_path(file_path)) {
+    file_path <- file.path(base_dir, file_path)
+  }
+
+  normalizePath(file_path, mustWork = FALSE)
+}
+
+
+#' @noRd
 read_runtime_config <- function(config_path, data_dir = NULL) {
   if (file.exists(config_path)) {
     config <- configr::read.config(config_path)
@@ -66,8 +77,10 @@ read_runtime_config <- function(config_path, data_dir = NULL) {
     data_dir <- default_user_data_dir()
   }
 
-  data_dir <- normalizePath(data_dir, mustWork = FALSE)
-  merge_panel_config(config, data_path = data_dir)
+  data_dir <- resolve_project_path(data_dir, dirname(normalizePath(config_path, mustWork = FALSE)))
+  config <- merge_panel_config(config, data_path = data_dir)
+  config$projectFolder <- data_dir
+  config
 }
 
 
@@ -104,6 +117,11 @@ build_runtime_context <- function(
     config_dir <- normalizePath(dirname(config_path), mustWork = FALSE)
   }
 
+  project_folder_setting <- if (file.exists(config_path)) {
+    configr::read.config(config_path)$projectFolder
+  } else {
+    NULL
+  }
   config <- read_runtime_config(config_path)
   data_dir <- normalizePath(config$projectFolder, mustWork = FALSE)
 
@@ -113,6 +131,7 @@ build_runtime_context <- function(
     config_dir = config_dir,
     data_dir = data_dir,
     projectSettingsFile = resolved_project_file,
+    project_folder_setting = project_folder_setting,
     source = source,
     runtime_temp_dir = create_runtime_temp_dir()
   )
@@ -216,7 +235,8 @@ runtime_kmz_files_dir <- function(runtime = r) {
 encode_resource_path <- function(path) {
   path_segments <- strsplit(gsub("\\\\", "/", path), "/", fixed = FALSE)[[1]]
   path_segments <- path_segments[nzchar(path_segments)]
-  paste(vapply(path_segments, utils::URLencode, character(1), reserved = TRUE), collapse = "/")
+  paste(vapply(path_segments, utils::URLencode, character(1), reserved = TRUE,
+               repeated = TRUE), collapse = "/")
 }
 
 
@@ -239,6 +259,19 @@ runtime_resource_url <- function(path, runtime = r) {
 #' @noRd
 runtime_image_url <- function(image_name, runtime = r) {
   runtime_resource_url(file.path(runtime_kmz_files_dir(runtime), image_name), runtime = runtime)
+}
+
+
+#' @noRd
+runtime_panorama_iframe_url <- function(image_name, runtime = r) {
+  image_url <- runtime_image_url(image_name, runtime = runtime)
+  # The standalone viewer decodes its panorama parameter once. Encode the
+  # complete HTTP URL as a parameter so encoded filename characters survive.
+  paste0(
+    "www/pannellum.htm#panorama=",
+    utils::URLencode(image_url, reserved = TRUE, repeated = TRUE),
+    "&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true"
+  )
 }
 
 
@@ -284,17 +317,16 @@ update_runtime_context_config <- function(runtime = r) {
 prepare_runtime_help_files <- function(context) {
   for (i in 1:4) {
     lookup_file <- paste0("lookup", i, "HelpFile")
-    from_path <- normalizePath(
-      file.path(context$data_dir, context$config[[lookup_file]]),
-      mustWork = FALSE
-    )
+    from_path <- resolve_project_path(context$config[[lookup_file]], context$data_dir)
     to_path <- normalizePath(
       file.path(context$runtime_temp_dir, paste0("help", i, ".pdf")),
       mustWork = FALSE
     )
 
-    if (file.exists(from_path)) {
+    if (file.exists(from_path) && !dir.exists(from_path)) {
       file.copy(from_path, to_path, overwrite = TRUE)
+    } else if (file.exists(to_path)) {
+      file.remove(to_path)
     }
   }
 
@@ -503,8 +535,13 @@ synchronize_runtime_context <- function(
 current_runtime_context <- function(
     initialize = FALSE,
     projectSettingsFile = NULL,
-    golem_options = golem::get_golem_options()
+    golem_options = golem::get_golem_options(),
+    query_string = NULL
 ) {
+  if (is.null(projectSettingsFile) || !nzchar(projectSettingsFile)) {
+    projectSettingsFile <- project_settings_file_from_query(query_string)
+  }
+
   if (is.null(projectSettingsFile) || !nzchar(projectSettingsFile)) {
     projectSettingsFile <- golem_options$projectSettingsFile
   }

@@ -1,25 +1,24 @@
-### Using the Browse Button to Load and Extract .KMZ Files
+### Loading a KMZ Image Collection
 
-Welcome to the help page for the browse button functionality! Here, we will guide you through the process of loading and extracting a .KMZ file and displaying the images embedded within it on a map.
+A KMZ is a compressed KML file that can contain images and geographic information. For panoramic annotation, use a KMZ containing equirectangular 360-degree JPEG images with the metadata needed to locate them on the map.
 
-#### What is a .KMZ File?
+#### Before Loading
 
-A .KMZ file is a compressed version of a .KML (Keyhole Markup Language) file, which is used to display geographic data in an Earth browser such as Google Earth. The .KMZ format allows for the inclusion of images, 3D models, and other multimedia content, making it a versatile choice for sharing and viewing complex geographic data.
+- Check **Settings > Main Settings > System Dependencies**. ExifTool is required to read image metadata; install it from this section if it is missing.
+- Load the appropriate project YAML and lookup tables, then select a user in the Annotation Panel.
 
-#### Requirements for the .KMZ File
+#### Loading the Images
 
-To ensure smooth operation, the .KMZ file you use should meet the following criteria: 1. **Embedded Equirectangular 360 JPEG Images**: The images within the .KMZ file should be in the equirectangular 360 format, which allows for a panoramic view. This format is essential for a complete and immersive viewing experience. 2. **Embedded Geolocation Data**: Each image should contain geolocation data embedded within it. This data is crucial for accurately placing the images on the map based on their real-world coordinates.
+1. In the Mapping Panel, use **Load A .kmz File** to select the collection.
+2. Wait for extraction and metadata reading to finish. Large collections can take longer.
+3. Select an image using the Image Panel selector or an image marker on the map.
 
-#### Steps to Use the Browse Button
-
-1.  **Click the Browse Button**: Start by clicking the browse button on the interface. This action will open a file dialog window.
-2.  **Select Your .KMZ File**: Navigate to the location of your .KMZ file on your computer, select it, and click 'Open'. Ensure that the file meets the requirements mentioned above.
-3.  **Loading the File**: Once the file is selected, the application will begin to load and extract the contents of the .KMZ file. This process may take a few moments, depending on the size of the file and the number of images it contains.
-4.  **Displaying the Images**: After extraction, the images embedded in the .KMZ file will be displayed on the map. The geolocation data within each image will ensure that they appear at their correct locations.
+Loading a project YAML reloads the app, so load the KMZ again afterward. Applying lookup or map/image display changes clears the current KMZ workspace; reload it to rebuild the annotation choices and map/image layers with those settings.
 
 #### Troubleshooting
 
--   **File Not Loading**: If the file fails to load, double-check that it is a valid .KMZ file and that it contains the required equirectangular 360 JPEG images with embedded geolocation data.
--   **Images Not Displaying Correctly**: Ensure that the images are in the correct format and contain accurate geolocation data. If the images appear distorted or misplaced, the file might not meet the necessary specifications.
+- **ExifTool Required**: install or check ExifTool in System Dependencies, then retry the KMZ.
+- **Images missing or misplaced**: check that the KMZ contains supported JPEG images and suitable geographic metadata.
+- **Panorama distorted**: check that the source image is an equirectangular panorama.
 
-We hope this guide helps you effectively use the browse button to load and display your .KMZ files.
+The default basemap is **Esri World Imagery** (`Esri.WorldImagery`); it does not require a Google Maps API key.

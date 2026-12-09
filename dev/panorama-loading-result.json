@@ -1,0 +1,127 @@
+{
+  "startedAt": "2026-12-07T03:41:14.356Z",
+  "packageVersion": "1.1.1",
+  "sourceRoot": "C:\\E\\gitRepos\\pannotator_package_source",
+  "kmz": "C:\\E\\gitRepos\\pannotator_standalone\\Black_Mountain\\Interval_20260204_145018_20m_apart.kmz",
+  "electron": "26.6.10",
+  "diskCacheDisabled": false,
+  "images": [
+    {
+      "image": "Interval_20260204_145018_000001_Output_000001.jpg",
+      "elapsedMs": 3864,
+      "canvas": true,
+      "error": "",
+      "loaded": true,
+      "src": "http://127.0.0.1:50236/www/pannellum.htm#panorama=/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000001.jpg&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true"
+    },
+    {
+      "image": "Interval_20260204_145018_000001_Output_000004.jpg",
+      "elapsedMs": 3239,
+      "canvas": true,
+      "error": "",
+      "loaded": true,
+      "src": "http://127.0.0.1:50236/www/pannellum.htm#panorama=/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000004.jpg&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true"
+    },
+    {
+      "image": "Interval_20260204_145018_000001_Output_000007.jpg",
+      "elapsedMs": 3042,
+      "canvas": true,
+      "error": "",
+      "loaded": true,
+      "src": "http://127.0.0.1:50236/www/pannellum.htm#panorama=/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000007.jpg&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true"
+    },
+    {
+      "image": "Interval_20260204_145018_000001_Output_000011.jpg",
+      "elapsedMs": 2920,
+      "canvas": true,
+      "error": "",
+      "loaded": true,
+      "src": "http://127.0.0.1:50236/www/pannellum.htm#panorama=/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000011.jpg&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true"
+    },
+    {
+      "image": "Interval_20260204_145018_000001_Output_000016.jpg",
+      "elapsedMs": 2963,
+      "canvas": true,
+      "error": "",
+      "loaded": true,
+      "src": "http://127.0.0.1:50236/www/pannellum.htm#panorama=/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000016.jpg&autoLoad=true&autoRotate=0&ignoreGPanoXMP=true"
+    }
+  ],
+  "responses": [
+    {
+      "url": "http://127.0.0.1:50236/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000001.jpg",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Content-Encoding": "gzip",
+        "Content-Type": "image/jpeg",
+        "Date": "Mon, 07 Dec 2026 03:42:46 GMT",
+        "Last-Modified": "Mon, 07 Dec 2026 03:42:44 GMT",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:50236/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000004.jpg",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Content-Encoding": "gzip",
+        "Content-Type": "image/jpeg",
+        "Date": "Mon, 07 Dec 2026 03:42:49 GMT",
+        "Last-Modified": "Mon, 07 Dec 2026 03:42:44 GMT",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:50236/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000007.jpg",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Content-Encoding": "gzip",
+        "Content-Type": "image/jpeg",
+        "Date": "Mon, 07 Dec 2026 03:42:53 GMT",
+        "Last-Modified": "Mon, 07 Dec 2026 03:42:44 GMT",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:50236/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000011.jpg",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Content-Encoding": "gzip",
+        "Content-Type": "image/jpeg",
+        "Date": "Mon, 07 Dec 2026 03:42:56 GMT",
+        "Last-Modified": "Mon, 07 Dec 2026 03:42:44 GMT",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:50236/temp_dir/pannotator-runtime-37e077c159e/kmz-37e075023eb8/files/Interval_20260204_145018_000001_Output_000016.jpg",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Content-Encoding": "gzip",
+        "Content-Type": "image/jpeg",
+        "Date": "Mon, 07 Dec 2026 03:42:59 GMT",
+        "Last-Modified": "Mon, 07 Dec 2026 03:42:44 GMT",
+        "Transfer-Encoding": "chunked",
+        "X-Content-Type-Options": "nosniff"
+      }
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "navigationError": "Error:  (-3) loading 'http://127.0.0.1:50236/'",
+  "session": {
+    "connected": true,
+    "errors": []
+  },
+  "cacheSizeBytes": 2028111,
+  "finishedAt": "2026-12-07T03:43:02.258Z",
+  "serverOutput": "During startup - Warning messages:\r\n1: Setting LC_COLLATE=C.UTF-8 failed \r\n2: Setting LC_CTYPE=C.UTF-8 failed \r\n3: Setting LC_MONETARY=C.UTF-8 failed \r\n4: Setting LC_TIME=C.UTF-8 failed \r\n[1] \"No data directory found, creating data directory.\"\r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\lookup1.csv \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\lookup2.csv \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\lookup3.csv \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\lookup4.csv \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\username_lookup.csv \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\help1.pdf \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\help2.pdf \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\help3.pdf \r\nCreated: C:\\tmp\\pannotator-source-panorama-NXmZQg\\data\\R\\pannotator\\help4.pdf \r\nLoading required package: shiny\r\n\r\nListening on http://127.0.0.1:50236\r\nperl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the standard locale (\"C\").\r\nperl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the standard locale (\"C\").\r\nUsing ExifTool version 13.59\r\n\r\nperl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the standard locale (\"C\").\r\nperl: warning: Setting locale failed.\r\nperl: warning: Please check that your locale settings:\r\n\tLC_ALL = \"C.UTF-8\",\r\n\tLC_CTYPE = \"C.UTF-8\",\r\n\tLANG = \"C.UTF-8\"\r\n    are supported and installed on your system.\r\nperl: warning: Falling back to the standard locale (\"C\").\r\n"
+}

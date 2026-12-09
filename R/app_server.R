@@ -6,7 +6,11 @@
 #' @noRd
 app_server <- function(input, output, session) {
   # Your application server logic
-  runtime_context <- current_runtime_context(initialize = TRUE)
+  query_string <- shiny::isolate(session$clientData$url_search)
+  if (is.null(query_string)) {
+    query_string <- session$request$QUERY_STRING
+  }
+  runtime_context <- current_runtime_context(initialize = TRUE, query_string = query_string)
   app_state <- create_app_state(runtime_context)
   synchronize_runtime_context(runtime_context, runtime = app_state)
   session$userData$runtime_context <- runtime_context
